@@ -1,0 +1,70 @@
+/* ==========================================================================
+   layout/grid.css — Generic grid and container utilities
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--content-max-w);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.grid {
+  display: grid;
+}
+
+.grid--2-col {
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+.grid--3-col {
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.flex {
+  display: flex;
+}
+
+.flex--center {
+  align-items: center;
+  justify-content: center;
+}
+
+.flex--between {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex--gap-2 {
+  gap: var(--space-2);
+}
+
+.flex--gap-4 {
+  gap: var(--space-4);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack--gap-2 {
+  gap: var(--space-2);
+}
+
+.stack--gap-4 {
+  gap: var(--space-4);
+}
+
+.stack--gap-6 {
+  gap: var(--space-6);
+}
+
+@media (max-width: 640px) {
+  .grid--2-col,
+  .grid--3-col {
+    grid-template-columns: 1fr;
+  }
+}

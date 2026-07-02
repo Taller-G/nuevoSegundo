@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="vaciaso heredado — a clean-architecture item tracker built with HTML and CSS." />
+    <meta name="theme-color" content="#4f46e5" />
+
+    <title>vaciaso heredado</title>
+
+    <!-- Preconnect for system fonts (no external requests needed) -->
+
+    <!-- Stylesheets — layout first, then components, then main overrides -->
+    <link rel="stylesheet" href="assets/css/layout/grid.css" />
+    <link rel="stylesheet" href="assets/css/layout/header.css" />
+    <link rel="stylesheet" href="assets/css/layout/sidebar.css" />
+    <link rel="stylesheet" href="assets/css/components/badge.css" />
+    <link rel="stylesheet" href="assets/css/components/button.css" />
+    <link rel="stylesheet" href="assets/css/components/card.css" />
+    <link rel="stylesheet" href="assets/css/components/form.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+
+    <!-- Favicon (inline SVG data-URI, no external asset needed) -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='20' font-family='system-ui' fill='white'>V</text></svg>"
+    />
+  </head>
+
+  <body>
+
+    <!-- ── Application Header ───────────────────────────────────────────── -->
+    <header class="app-header" role="banner">
+      <div class="app-header__inner">
+        <a class="app-header__brand" href="/" aria-label="vaciaso heredado home">
+          <div class="app-header__logo" aria-hidden="true">V</div>
+          <div>
+            <span class="app-header__name">vaciaso heredado</span>
+          </div>
+        </a>
+
+        <nav class="app-header__nav" aria-label="Primary navigation">
+          <a class="app-header__nav-link app-header__nav-link--active" href="#" aria-current="page">
+            Items
+          </a>
+          <a
+            class="app-header__nav-link"
+            href="https://github.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View source on GitHub (opens in new tab)"
+          >
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ── Main Layout ──────────────────────────────────────────────────── -->
+    <div class="app-layout">
+
+      <!-- Sidebar: "Add Item" form -->
+      <aside class="app-sidebar" aria-label="Add item panel">
+        <div class="app-sidebar__sticky">
+          <!--
+            ItemFormComponent mounts here.
+            id="form-container" is required by src/interfaces/app.js.
+          -->
+          <div id="form-container">
+            <!-- Loading skeleton — replaced by JS -->
+            <div class="item-form" aria-hidden="true">
+              <p class="text-muted" style="font-size: var(--text-sm);">Loading form…</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main content: item list -->
+      <main class="app-main" id="main-content" aria-label="Items list">
+        <div class="app-main__heading">
+          <div>
+            <h1 class="app-main__title">Your Items</h1>
+            <p class="app-main__subtitle">Track and manage your items with ease.</p>
+          </div>
+        </div>
+
+        <!--
+          ItemListComponent mounts here.
+          id="list-container" is required by src/interfaces/app.js.
+        -->
+        <div id="list-container" aria-live="polite" aria-label="Items">
+          <!-- Loading skeleton -->
+          <p class="text-muted" style="font-size: var(--text-sm);">Loading items…</p>
+        </div>
+      </main>
+
+    </div><!-- /.app-layout -->
+
+    <!-- ── Footer ───────────────────────────────────────────────────────── -->
+    <footer role="contentinfo" style="
+      text-align: center;
+      padding: var(--space-6);
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      border-top: var(--border-width) solid var(--color-border);
+      margin-top: var(--space-8);
+    ">
+      <p>
+        <strong>vaciaso heredado</strong> &mdash;
+        Built with HTML &amp; CSS &middot; Clean Architecture
+      </p>
+    </footer>
+
+    <!-- ── Application entry point (ES module, composition root) ────────── -->
+    <script type="module" src="src/interfaces/app.js"></script>
+
+  </body>
+</html>

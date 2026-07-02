@@ -1,0 +1,46 @@
+{
+  "env": {
+    "browser": true,
+    "es2022": true
+  },
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+  },
+  "rules": {
+    /* Possible errors */
+    "no-console": "warn",
+    "no-debugger": "error",
+    "no-duplicate-imports": "error",
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+
+    /* Best practices */
+    "eqeqeq": ["error", "always"],
+    "no-eval": "error",
+    "no-implied-eval": "error",
+    "no-param-reassign": "warn",
+    "prefer-const": "error",
+    "no-var": "error",
+
+    /* Architecture contract: enforce import boundaries at lint time */
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["*/infrastructure/*", "*/infrastructure"],
+            "message": "Domain and Application layers must not import from Infrastructure."
+          }
+        ]
+      }
+    ],
+
+    /* Style */
+    "semi": ["error", "always"],
+    "quotes": ["error", "single", { "avoidEscape": true }],
+    "comma-dangle": ["error", "always-multiline"],
+    "object-curly-spacing": ["error", "always"],
+    "arrow-parens": ["error", "always"],
+    "indent": ["error", 2, { "SwitchCase": 1 }]
+  }
+}

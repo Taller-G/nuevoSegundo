@@ -1,0 +1,33 @@
+{
+  "name": "vaciaso-heredado",
+  "version": "1.0.0",
+  "description": "A production-ready static web application built with HTML and CSS following Clean Architecture principles.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx serve . --listen 3000",
+    "lint:js": "eslint \"src/**/*.js\"",
+    "lint:css": "stylelint \"assets/css/**/*.css\"",
+    "lint": "npm run lint:js && npm run lint:css",
+    "format:js": "eslint \"src/**/*.js\" --fix",
+    "format:css": "stylelint \"assets/css/**/*.css\" --fix"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "stylelint": "^16.6.1",
+    "stylelint-config-standard": "^36.0.1",
+    "serve": "^14.2.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "clean-architecture",
+    "html",
+    "css",
+    "vanilla-js",
+    "static-site"
+  ],
+  "author": "",
+  "license": "MIT"
+}

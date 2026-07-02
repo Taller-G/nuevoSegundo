@@ -1,0 +1,133 @@
+/* ==========================================================================
+   components/form.css — Form component styles
+   ========================================================================== */
+
+.item-form {
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.item-form__title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--color-neutral-800);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+/* ── Form group ──────────────────────────────────────────────────────── */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.form-label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-neutral-700);
+}
+
+.form-label__required {
+  color: var(--color-danger);
+  margin-left: var(--space-1);
+}
+
+/* ── Inputs ──────────────────────────────────────────────────────────── */
+
+.form-input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-neutral-300);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  line-height: var(--leading-normal);
+}
+
+.form-input::placeholder {
+  color: var(--color-neutral-400);
+}
+
+.form-input:hover {
+  border-color: var(--color-neutral-400);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.form-input--textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-input--error {
+  border-color: var(--color-danger);
+}
+
+.form-input--error:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+/* ── Hints, errors, counters ─────────────────────────────────────────── */
+
+.form-hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.form-error {
+  font-size: var(--text-xs);
+  color: var(--color-danger);
+  font-weight: var(--font-medium);
+  min-height: 1em;
+}
+
+/* ── Actions ─────────────────────────────────────────────────────────── */
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* ── Feedback message ────────────────────────────────────────────────── */
+
+.form-feedback {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  min-height: 1.25rem;
+  padding: 0;
+  border-radius: var(--radius-md);
+  transition: opacity var(--transition-normal);
+}
+
+.form-feedback--error {
+  color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+  border: var(--border-width) solid var(--color-danger);
+  padding: var(--space-2) var(--space-3);
+}
+
+.form-feedback--success {
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+  border: var(--border-width) solid var(--color-success);
+  padding: var(--space-2) var(--space-3);
+}
