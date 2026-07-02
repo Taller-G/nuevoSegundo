@@ -1,31 +1,34 @@
 {
-  "name": "vaciaso-heredado",
+  "name": "vacio-sin-heredar",
   "version": "1.0.0",
-  "description": "A production-ready static web application built with HTML and CSS following Clean Architecture principles.",
-  "private": true,
+  "description": "A production-ready static web application built with HTML & CSS following Clean Architecture principles.",
   "type": "module",
   "scripts": {
-    "start": "npx serve . --listen 3000",
-    "lint:js": "eslint \"src/**/*.js\"",
+    "start": "npx http-server . -p 3000 -o",
+    "lint": "eslint \"src/**/*.js\"",
+    "lint:fix": "eslint \"src/**/*.js\" --fix",
     "lint:css": "stylelint \"assets/css/**/*.css\"",
-    "lint": "npm run lint:js && npm run lint:css",
-    "format:js": "eslint \"src/**/*.js\" --fix",
-    "format:css": "stylelint \"assets/css/**/*.css\" --fix"
+    "lint:css:fix": "stylelint \"assets/css/**/*.css\" --fix",
+    "lint:all": "npm run lint && npm run lint:css",
+    "format": "prettier --write \"**/*.{html,css,js,json,md}\"",
+    "format:check": "prettier --check \"**/*.{html,css,js,json,md}\""
   },
   "devDependencies": {
-    "eslint": "^8.57.0",
-    "stylelint": "^16.6.1",
-    "stylelint-config-standard": "^36.0.1",
-    "serve": "^14.2.3"
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "prettier": "^3.0.0",
+    "stylelint": "^16.0.0",
+    "stylelint-config-standard": "^36.0.0"
   },
   "engines": {
     "node": ">=18.0.0"
   },
   "keywords": [
-    "clean-architecture",
     "html",
     "css",
     "vanilla-js",
+    "clean-architecture",
     "static-site"
   ],
   "author": "",

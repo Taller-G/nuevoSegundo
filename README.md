@@ -1,100 +1,143 @@
-# vaciaso heredado
+# vacio sin heredar
 
-A production-ready static web application built with HTML and CSS, structured following Clean Architecture principles.
+A production-ready static web application built with **HTML & CSS** (enhanced with
+vanilla JavaScript), following Clean Architecture principles so every concern lives
+in exactly one well-defined layer.
 
 ---
 
-## Description
+## Table of Contents
 
-**vaciaso heredado** is a lightweight, dependency-free web application that demonstrates how Clean Architecture can be applied even to a pure HTML/CSS/vanilla-JS project. Business logic, data contracts, persistence, and UI presentation are all kept in strictly separated layers.
+1. [Project Description](#project-description)
+2. [Tech Stack](#tech-stack)
+3. [Getting Started](#getting-started)
+4. [Project Structure](#project-structure)
+5. [Clean Architecture Layers](#clean-architecture-layers)
+6. [Scripts](#scripts)
+7. [Linting & Formatting](#linting--formatting)
+8. [Contributing](#contributing)
+
+---
+
+## Project Description
+
+**vacio sin heredar** is a minimal, accessible static web application that
+demonstrates how Clean Architecture can be applied to a front-end project
+without any framework. The UI is a personal note-taking / thought-capture
+tool — a blank canvas for ideas that inherit nothing from the past.
+
+The application lets users:
+
+- Create short notes / fragments of thought
+- List all saved notes
+- Delete a note
+- Persist data locally (localStorage)
 
 ---
 
 ## Tech Stack
 
-- **HTML5** — semantic markup and application entry points
-- **CSS3** — custom properties, responsive layout, component styling
-- **Vanilla JavaScript (ES Modules)** — no framework, no build step required
+| Concern        | Technology                     |
+|----------------|-------------------------------|
+| Markup         | HTML5 (semantic)               |
+| Styling        | CSS3 (custom properties, Grid) |
+| Logic          | Vanilla JavaScript (ES2022)    |
+| Persistence    | localStorage                   |
+| Linting        | ESLint (flat config)           |
+| Formatting     | Prettier                       |
+| Dev server     | Any static file server         |
 
 ---
 
-## Quick Start
+## Getting Started
+
+### Prerequisites
+
+- Node.js ≥ 18 (only needed for linting/formatting tooling)
+- Any modern browser
+
+### Installation
 
 ```bash
-# 1. Clone / open the project
-cd vaciaso-heredado
-
-# 2. Serve with any static file server, e.g.:
-npx serve .
-# or
-python3 -m http.server 8080
-# or just open index.html directly in a browser
+# Clone or download the project, then:
+npm install
 ```
 
-Open `http://localhost:3000` (or whichever port your server uses) and the app is ready.
+### Running locally
+
+```bash
+# Option A — Node http-server (install once globally)
+npx http-server . -p 3000 -o
+
+# Option B — Python 3
+python3 -m http.server 3000
+
+# Option C — VS Code Live Server extension
+# Right-click index.html → "Open with Live Server"
+```
+
+Open your browser at `http://localhost:3000`.
+
+### Linting
+
+```bash
+npm run lint        # check for lint errors
+npm run lint:fix    # auto-fix lint errors
+```
+
+### Formatting
+
+```bash
+npm run format      # format all files with Prettier
+npm run format:check # check formatting without writing
+```
 
 ---
 
 ## Project Structure
 
 ```
-vaciaso-heredado/
-├── index.html                          # Application shell / entry point
+vacio-sin-heredar/
+├── index.html                        ← Application shell (interfaces layer)
 ├── src/
-│   ├── domain/                         # Business rules — no outside dependencies
+│   ├── domain/                       ← Business rules, entities, interfaces
 │   │   ├── entities/
-│   │   │   └── Item.js                 # Core entity with identity & invariants
+│   │   │   └── Note.js
 │   │   ├── value-objects/
-│   │   │   └── ItemId.js               # Immutable identifier value object
-│   │   │   └── ItemStatus.js           # Immutable status value object
+│   │   │   └── NoteId.js
 │   │   ├── repositories/
-│   │   │   └── IItemRepository.js      # Repository interface (contract only)
+│   │   │   └── INoteRepository.js
 │   │   └── services/
-│   │       └── ItemDomainService.js    # Domain logic that spans entities
-│   │
-│   ├── application/                    # Use cases — orchestrates domain
+│   │       └── NoteDomainService.js
+│   ├── application/                  ← Use cases, DTOs, mappers
 │   │   ├── dtos/
-│   │   │   ├── CreateItemDto.js
-│   │   │   └── ItemResponseDto.js
+│   │   │   ├── CreateNoteDTO.js
+│   │   │   └── NoteResponseDTO.js
 │   │   ├── mappers/
-│   │   │   └── ItemMapper.js
+│   │   │   └── NoteMapper.js
 │   │   └── use-cases/
-│   │       ├── CreateItemUseCase.js
-│   │       ├── GetAllItemsUseCase.js
-│   │       ├── UpdateItemStatusUseCase.js
-│   │       └── DeleteItemUseCase.js
-│   │
-│   ├── infrastructure/                 # I/O implementations
+│   │       ├── CreateNoteUseCase.js
+│   │       ├── ListNotesUseCase.js
+│   │       └── DeleteNoteUseCase.js
+│   ├── infrastructure/               ← localStorage repository implementation
 │   │   └── repositories/
-│   │       └── LocalStorageItemRepository.js
-│   │
-│   └── interfaces/                     # UI controllers & entry points
+│   │       └── LocalStorageNoteRepository.js
+│   └── interfaces/                   ← Controllers, UI entry point
 │       ├── controllers/
-│       │   └── ItemController.js
-│       ├── components/
-│       │   ├── ItemFormComponent.js
-│       │   └── ItemListComponent.js
-│       └── app.js                      # Composition root & bootstrap
-│
+│       │   └── NoteController.js
+│       └── main.js
 ├── assets/
 │   ├── css/
-│   │   ├── main.css                    # Global styles & CSS custom properties
-│   │   ├── components/
-│   │   │   ├── card.css
-│   │   │   ├── button.css
-│   │   │   ├── form.css
-│   │   │   └── badge.css
-│   │   └── layout/
-│   │       ├── header.css
-│   │       ├── sidebar.css
-│   │       └── grid.css
-│   └── icons/
-│       └── (svg icons inlined in HTML)
+│   │   ├── main.css
+│   │   ├── reset.css
+│   │   └── components/
+│   │       ├── note-card.css
+│   │       └── form.css
+│   └── fonts/                        ← (placeholder — add custom fonts here)
+├── .eslintrc.json (flat: eslint.config.js)
+├── .prettierrc
 ├── .gitignore
-├── .editorconfig
-├── .stylelintrc.json
-├── .eslintrc.json
-└── README.md
+└── package.json
 ```
 
 ---
@@ -102,41 +145,56 @@ vaciaso-heredado/
 ## Clean Architecture Layers
 
 ### `src/domain/` — The Core
-The heart of the application. Contains **Entities**, **Value Objects**, **Domain Services**, and **Repository Interfaces**. This layer has **zero external dependencies** — it imports nothing from outside itself. Business rules and invariants are enforced here.
 
-### `src/application/` — Use Cases
-Orchestrates domain objects to fulfil specific use cases. Each use case is a single class with an `execute(dto)` method. This layer knows *what* to do but not *how* (no I/O here). It imports only from `domain/`.
+> Zero dependencies on anything outside itself.
 
-### `src/infrastructure/` — Adapters & I/O
-Implements the interfaces defined in `domain/`. All real I/O lives here — `localStorage`, `fetch`, external APIs. This layer imports from `domain/` and `application/` but never from `interfaces/`.
+Contains the *what* and *why* of the business:
+
+| Artefact | Description |
+|---|---|
+| `Note` entity | Identity + lifecycle — enforces its own invariants |
+| `NoteId` value object | Immutable, equality-by-value wrapper around a UUID |
+| `INoteRepository` interface | Contract that infrastructure must fulfil |
+| `NoteDomainService` | Logic that spans more than one entity |
+
+### `src/application/` — Orchestration
+
+> Imports only from `domain/`. Never knows *how* things are persisted.
+
+| Artefact | Description |
+|---|---|
+| `CreateNoteUseCase` | Validates input DTO, creates entity, persists via repository |
+| `ListNotesUseCase` | Fetches all notes, maps to response DTOs |
+| `DeleteNoteUseCase` | Finds note by id, removes it |
+| `NoteResponseDTO` | Shape of data returned to the outside world |
+| `NoteMapper` | Converts between domain entities and DTOs |
+
+### `src/infrastructure/` — I/O Implementations
+
+> Implements domain interfaces. Owns all I/O (localStorage here).
+
+| Artefact | Description |
+|---|---|
+| `LocalStorageNoteRepository` | Fulfils `INoteRepository` using `window.localStorage` |
 
 ### `src/interfaces/` — Entry Points
-Translates external input (user events, URL changes) into use-case calls, and use-case output into DOM updates. Controllers are thin: validate → call use case → render. No business logic lives here.
+
+> Thin adapters. Validate input → call use case → render output.
+
+| Artefact | Description |
+|---|---|
+| `NoteController` | Handles DOM events, delegates to use cases |
+| `main.js` | Wires up DI (repository → use cases → controller) and boots the app |
 
 ---
 
-## Dependency Rule
+## Contributing
 
-```
-interfaces → application → domain
-infrastructure → application → domain
-domain imports NOTHING from outside itself
-```
-
----
-
-## Linting & Formatting
-
-```bash
-# Lint CSS
-npx stylelint "assets/css/**/*.css"
-
-# Lint JS
-npx eslint "src/**/*.js"
-```
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feat/my-feature`)
+3. Commit your changes following [Conventional Commits](https://www.conventionalcommits.org/)
+4. Open a Pull Request
 
 ---
 
-## License
-
-MIT
+*"vacio sin heredar" — a blank space that owns its own emptiness.*

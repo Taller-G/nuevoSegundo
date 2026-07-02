@@ -1,133 +1,124 @@
-/* ==========================================================================
-   components/form.css — Form component styles
-   ========================================================================== */
+/*
+ * components/form.css
+ * Note creation form styles.
+ */
 
-.item-form {
+/* ── Form wrapper ─────────────────────────────────────────────────────────── */
+
+.note-form {
   background-color: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-xl);
-  padding: var(--space-6);
+  border: var(--border-thin);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
   box-shadow: var(--shadow-sm);
+  margin-block-end: var(--space-8);
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
 }
 
-.item-form__title {
-  font-size: var(--text-lg);
-  font-weight: var(--font-semibold);
-  color: var(--color-neutral-800);
-  margin-bottom: var(--space-5);
-  padding-bottom: var(--space-4);
-  border-bottom: var(--border-width) solid var(--color-border);
+.note-form:focus-within {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 20%, transparent),
+              var(--shadow-md);
 }
 
-/* ── Form group ──────────────────────────────────────────────────────── */
+/* ── Textarea ─────────────────────────────────────────────────────────────── */
 
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  margin-bottom: var(--space-4);
-}
-
-.form-label {
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
-  color: var(--color-neutral-700);
-}
-
-.form-label__required {
-  color: var(--color-danger);
-  margin-left: var(--space-1);
-}
-
-/* ── Inputs ──────────────────────────────────────────────────────────── */
-
-.form-input {
+.note-form__textarea {
+  display: block;
   width: 100%;
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--text-sm);
-  color: var(--color-text);
-  background-color: var(--color-surface);
-  border: var(--border-width) solid var(--color-neutral-300);
-  border-radius: var(--radius-md);
-  transition:
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
-  line-height: var(--leading-normal);
-}
-
-.form-input::placeholder {
-  color: var(--color-neutral-400);
-}
-
-.form-input:hover {
-  border-color: var(--color-neutral-400);
-}
-
-.form-input:focus {
-  outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
-}
-
-.form-input--textarea {
+  min-height: 120px;
   resize: vertical;
-  min-height: 80px;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-text-primary);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  padding: 0;
+  margin-block-end: var(--space-4);
+  caret-color: var(--color-accent);
 }
 
-.form-input--error {
-  border-color: var(--color-danger);
+.note-form__textarea::placeholder {
+  color: var(--color-text-muted);
+  font-style: italic;
 }
 
-.form-input--error:focus {
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+/* ── Form footer ──────────────────────────────────────────────────────────── */
+
+.note-form__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
 }
 
-/* ── Hints, errors, counters ─────────────────────────────────────────── */
+/* ── Character counter ────────────────────────────────────────────────────── */
 
-.form-hint {
+.char-count {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
-  text-align: right;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--transition-fast);
 }
 
-.form-error {
-  font-size: var(--text-xs);
+.char-count--warn {
+  color: #e0a800;
+}
+
+.char-count--over {
   color: var(--color-danger);
-  font-weight: var(--font-medium);
-  min-height: 1em;
+  font-weight: var(--weight-semibold);
 }
 
-/* ── Actions ─────────────────────────────────────────────────────────── */
+/* ── Submit button ────────────────────────────────────────────────────────── */
 
-.form-actions {
-  display: flex;
-  justify-content: flex-end;
+.note-form__submit {
+  display: inline-flex;
+  align-items: center;
   gap: var(--space-2);
-  margin-top: var(--space-2);
-}
-
-/* ── Feedback message ────────────────────────────────────────────────── */
-
-.form-feedback {
-  margin-top: var(--space-3);
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
-  min-height: 1.25rem;
-  padding: 0;
+  padding: var(--space-2) var(--space-5);
+  background-color: var(--color-accent);
+  color: #fff;
+  border: none;
   border-radius: var(--radius-md);
-  transition: opacity var(--transition-normal);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--transition-fast),
+              transform var(--transition-fast),
+              box-shadow var(--transition-fast);
+  user-select: none;
 }
 
-.form-feedback--error {
-  color: var(--color-danger);
-  background-color: var(--color-danger-bg);
-  border: var(--border-width) solid var(--color-danger);
-  padding: var(--space-2) var(--space-3);
+.note-form__submit:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-accent) 40%, transparent);
 }
 
-.form-feedback--success {
-  color: var(--color-success);
-  background-color: var(--color-success-bg);
-  border: var(--border-width) solid var(--color-success);
-  padding: var(--space-2) var(--space-3);
+.note-form__submit:active {
+  background-color: var(--color-accent-active);
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.note-form__submit:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.note-form__submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Hint text ────────────────────────────────────────────────────────────── */
+
+.note-form__hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-block-start: var(--space-2);
 }

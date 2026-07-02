@@ -3,116 +3,147 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="vaciaso heredado — a clean-architecture item tracker built with HTML and CSS." />
-    <meta name="theme-color" content="#4f46e5" />
+    <meta name="description" content="vacio sin heredar — a blank canvas for ideas that inherit nothing from the past." />
+    <meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f5f8" media="(prefers-color-scheme: light)" />
 
-    <title>vaciaso heredado</title>
+    <!-- Open Graph -->
+    <meta property="og:title" content="vacio sin heredar" />
+    <meta property="og:description" content="A blank canvas for ideas that inherit nothing from the past." />
+    <meta property="og:type" content="website" />
 
-    <!-- Preconnect for system fonts (no external requests needed) -->
+    <title>vacio sin heredar</title>
 
-    <!-- Stylesheets — layout first, then components, then main overrides -->
-    <link rel="stylesheet" href="assets/css/layout/grid.css" />
-    <link rel="stylesheet" href="assets/css/layout/header.css" />
-    <link rel="stylesheet" href="assets/css/layout/sidebar.css" />
-    <link rel="stylesheet" href="assets/css/components/badge.css" />
-    <link rel="stylesheet" href="assets/css/components/button.css" />
-    <link rel="stylesheet" href="assets/css/components/card.css" />
-    <link rel="stylesheet" href="assets/css/components/form.css" />
+    <!-- Styles -->
     <link rel="stylesheet" href="assets/css/main.css" />
 
-    <!-- Favicon (inline SVG data-URI, no external asset needed) -->
+    <!-- Favicon (inline SVG data URI — no extra file needed) -->
     <link
       rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='20' font-family='system-ui' fill='white'>V</text></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌑</text></svg>"
     />
   </head>
 
   <body>
+    <!-- Skip link for keyboard / screen-reader users -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- ── Application Header ───────────────────────────────────────────── -->
-    <header class="app-header" role="banner">
-      <div class="app-header__inner">
-        <a class="app-header__brand" href="/" aria-label="vaciaso heredado home">
-          <div class="app-header__logo" aria-hidden="true">V</div>
-          <div>
-            <span class="app-header__name">vaciaso heredado</span>
+    <div class="app-wrapper">
+
+      <!-- ── Header ─────────────────────────────────────────────────────── -->
+      <header class="site-header" role="banner">
+        <div class="container">
+          <div class="site-header__inner">
+            <h1 class="site-header__title">
+              <span>vacio</span> sin heredar
+            </h1>
+            <p class="site-header__subtitle">
+              A blank space that owns its own emptiness.
+            </p>
           </div>
-        </a>
+        </div>
+      </header>
 
-        <nav class="app-header__nav" aria-label="Primary navigation">
-          <a class="app-header__nav-link app-header__nav-link--active" href="#" aria-current="page">
-            Items
-          </a>
-          <a
-            class="app-header__nav-link"
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="View source on GitHub (opens in new tab)"
-          >
-            GitHub
-          </a>
-        </nav>
-      </div>
-    </header>
+      <!-- ── Main ───────────────────────────────────────────────────────── -->
+      <main id="main-content" class="site-main" role="main">
+        <div class="container stack">
 
-    <!-- ── Main Layout ──────────────────────────────────────────────────── -->
-    <div class="app-layout">
+          <!-- ── Error banner (hidden by default) ──────────────────────── -->
+          <div
+            class="error-banner"
+            data-region="error"
+            hidden
+            aria-live="polite"
+          ></div>
 
-      <!-- Sidebar: "Add Item" form -->
-      <aside class="app-sidebar" aria-label="Add item panel">
-        <div class="app-sidebar__sticky">
-          <!--
-            ItemFormComponent mounts here.
-            id="form-container" is required by src/interfaces/app.js.
-          -->
-          <div id="form-container">
-            <!-- Loading skeleton — replaced by JS -->
-            <div class="item-form" aria-hidden="true">
-              <p class="text-muted" style="font-size: var(--text-sm);">Loading form…</p>
+          <!-- ── Note creation form ─────────────────────────────────────── -->
+          <section aria-labelledby="form-title">
+            <h2 id="form-title" class="section-title">New fragment</h2>
+
+            <form
+              class="note-form"
+              data-form="note"
+              novalidate
+              aria-label="Create a new note"
+            >
+              <label for="note-content" class="sr-only">
+                Write your thought (up to 2000 characters)
+              </label>
+              <textarea
+                id="note-content"
+                class="note-form__textarea"
+                data-input="content"
+                name="content"
+                placeholder="What do you want to remember?"
+                maxlength="2000"
+                rows="5"
+                autocomplete="off"
+                spellcheck="true"
+              ></textarea>
+
+              <div class="note-form__footer">
+                <span
+                  class="char-count"
+                  data-region="char-count"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  0 / 2000
+                </span>
+                <button type="submit" class="note-form__submit">
+                  Save fragment
+                </button>
+              </div>
+
+              <p class="note-form__hint">
+                Duplicates are rejected. Press
+                <kbd>Tab</kbd> then <kbd>Enter</kbd> to submit from the keyboard.
+              </p>
+            </form>
+          </section>
+
+          <!-- ── Notes list ─────────────────────────────────────────────── -->
+          <section aria-labelledby="list-title">
+            <h2 id="list-title" class="section-title">Saved fragments</h2>
+
+            <!-- Empty state (shown when no notes exist) -->
+            <div
+              class="empty-state"
+              data-region="empty"
+              role="status"
+              aria-live="polite"
+            >
+              <span class="empty-state__icon" aria-hidden="true">🌑</span>
+              <p class="empty-state__text">
+                Nothing here yet.<br />Write your first fragment above.
+              </p>
             </div>
-          </div>
-        </div>
-      </aside>
 
-      <!-- Main content: item list -->
-      <main class="app-main" id="main-content" aria-label="Items list">
-        <div class="app-main__heading">
-          <div>
-            <h1 class="app-main__title">Your Items</h1>
-            <p class="app-main__subtitle">Track and manage your items with ease.</p>
-          </div>
-        </div>
+            <!-- Note cards are injected here by NoteController -->
+            <ul
+              class="note-list"
+              data-list="notes"
+              role="list"
+              aria-label="Your saved fragments"
+            ></ul>
+          </section>
 
-        <!--
-          ItemListComponent mounts here.
-          id="list-container" is required by src/interfaces/app.js.
-        -->
-        <div id="list-container" aria-live="polite" aria-label="Items">
-          <!-- Loading skeleton -->
-          <p class="text-muted" style="font-size: var(--text-sm);">Loading items…</p>
         </div>
       </main>
 
-    </div><!-- /.app-layout -->
+      <!-- ── Footer ─────────────────────────────────────────────────────── -->
+      <footer class="site-footer" role="contentinfo">
+        <div class="container">
+          <p class="site-footer__text">
+            vacio sin heredar &mdash; built with HTML, CSS &amp; Vanilla JS &middot;
+            Clean Architecture &middot; Data stored locally in your browser.
+          </p>
+        </div>
+      </footer>
 
-    <!-- ── Footer ───────────────────────────────────────────────────────── -->
-    <footer role="contentinfo" style="
-      text-align: center;
-      padding: var(--space-6);
-      font-size: var(--text-xs);
-      color: var(--color-text-muted);
-      border-top: var(--border-width) solid var(--color-border);
-      margin-top: var(--space-8);
-    ">
-      <p>
-        <strong>vaciaso heredado</strong> &mdash;
-        Built with HTML &amp; CSS &middot; Clean Architecture
-      </p>
-    </footer>
+    </div><!-- /.app-wrapper -->
 
-    <!-- ── Application entry point (ES module, composition root) ────────── -->
-    <script type="module" src="src/interfaces/app.js"></script>
-
+    <!-- ── Scripts (ES module entry point) ──────────────────────────────── -->
+    <script type="module" src="src/interfaces/main.js"></script>
   </body>
 </html>

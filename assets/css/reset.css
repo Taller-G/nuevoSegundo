@@ -1,0 +1,81 @@
+/*
+ * reset.css
+ * Modern CSS reset — box-sizing, margin, padding, typography baseline.
+ * Based on Josh Comeau's custom CSS reset with additions for accessibility.
+ */
+
+/* 1. Box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin and padding */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* 3. Root typography & smooth rendering */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  tab-size: 4;
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+/* 4. Body baseline */
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+/* 5. Media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 6. Form element inheritance */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* 7. Overflow wrap */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 8. Remove list styling when role="list" is applied */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+/* 9. Accessible focus outline */
+:focus-visible {
+  outline: 3px solid var(--color-focus, #4a90e2);
+  outline-offset: 2px;
+}
+
+/* 10. Hidden utility */
+[hidden] {
+  display: none !important;
+}

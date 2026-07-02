@@ -1,0 +1,118 @@
+/*
+ * components/note-card.css
+ * Individual note card styles.
+ */
+
+/* ── List ─────────────────────────────────────────────────────────────────── */
+
+.note-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+/* ── Card ─────────────────────────────────────────────────────────────────── */
+
+.note-card {
+  background-color: var(--color-surface);
+  border: var(--border-thin);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--space-4);
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-normal),
+              transform var(--transition-normal);
+  animation: card-in var(--transition-normal) ease both;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.note-card:hover {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* ── Body ─────────────────────────────────────────────────────────────────── */
+
+.note-card__body {
+  min-height: 0;
+}
+
+.note-card__content {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+
+.note-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.note-card__date {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Delete button ────────────────────────────────────────────────────────── */
+
+.note-card__delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: var(--text-xs);
+  line-height: 1;
+  transition: background-color var(--transition-fast),
+              color var(--transition-fast),
+              border-color var(--transition-fast);
+}
+
+.note-card__delete-btn:hover {
+  background-color: color-mix(in srgb, var(--color-danger) 15%, transparent);
+  color: var(--color-danger);
+  border-color: color-mix(in srgb, var(--color-danger) 30%, transparent);
+}
+
+.note-card__delete-btn:active {
+  background-color: color-mix(in srgb, var(--color-danger) 25%, transparent);
+}
+
+.note-card__delete-btn:focus-visible {
+  outline: 2px solid var(--color-danger);
+  outline-offset: 2px;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+
+@media (min-width: 540px) {
+  .note-list {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
